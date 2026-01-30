@@ -3,12 +3,13 @@ import { cn } from "@/lib/utils";
 import React from "react";
 import { motion, AnimatePresence, useAnimate } from "motion/react";
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
   children: React.ReactNode;
+  disabled?: boolean;
 }
 
-export const Button = ({ className, children, ...props }: ButtonProps) => {
+export const Button = ({ className, children, as: Component = "button", ...props }: ButtonProps & { as?: any }) => {
   const [scope, animate] = useAnimate();
 
   const animateLoading = async () => {
@@ -63,7 +64,8 @@ export const Button = ({ className, children, ...props }: ButtonProps) => {
     );
   };
 
-  const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleClick = async (event: React.MouseEvent<HTMLDivElement>) => {
+    if (props.disabled) return;
     await animateLoading();
     await props.onClick?.(event);
     await animateSuccess();
@@ -80,14 +82,16 @@ export const Button = ({ className, children, ...props }: ButtonProps) => {
   } = props;
 
   return (
-    <motion.button
+    <motion.div
       layout
-      layoutId="button"
       ref={scope}
       className={cn(
         "flex min-w-[120px] cursor-pointer items-center justify-center gap-2 rounded-full bg-green-500 px-4 py-2 font-medium text-white ring-offset-2 transition duration-200 hover:ring-2 hover:ring-green-500 dark:ring-offset-black",
+        props.disabled && "opacity-50 cursor-not-allowed pointer-events-none",
         className,
       )}
+      role="button"
+      aria-disabled={props.disabled}
       {...buttonProps}
       onClick={handleClick}
     >
@@ -96,7 +100,7 @@ export const Button = ({ className, children, ...props }: ButtonProps) => {
         <CheckIcon />
         <motion.span layout>{children}</motion.span>
       </motion.div>
-    </motion.button>
+    </motion.div>
   );
 };
 

@@ -30,13 +30,18 @@ export const Card = React.memo(
       />
       <div
         className={cn(
-          "absolute inset-0 bg-black/50 flex items-end py-8 px-4 transition-opacity duration-300",
-          hovered === index ? "opacity-100" : "opacity-0"
+          "absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent flex flex-col justify-end py-8 px-4 transition-opacity duration-300",
+          "opacity-100"
         )}
       >
-        <div className="text-xl md:text-2xl font-medium bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-200">
+        <div className="text-xl md:text-2xl font-medium text-white drop-shadow-md mb-2">
           {card.title}
         </div>
+        {card.description && (
+          <div className="text-sm text-neutral-200 drop-shadow-md">
+            {card.description}
+          </div>
+        )}
       </div>
     </div>
   )
@@ -47,6 +52,7 @@ Card.displayName = "Card";
 type Card = {
   title: string;
   src: string;
+  description?: string;
 };
 
 export function FocusCards({ cards }: { cards: Card[] }) {

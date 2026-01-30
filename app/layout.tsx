@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description: "Minimizing waste, maximizing impact. Just share.",
 };
 
+import ParticleBackground from "@/components/ParticleBackground";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -27,6 +29,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <ParticleBackground />
         {children}
       </body>
     </html>

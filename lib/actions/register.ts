@@ -18,58 +18,20 @@ const RegisterSchema = z.object({
 });
 
 export async function registerUser(formData: FormData) {
+    // MOCK REGISTRATION FOR DEMO (Database Disabled)
     const rawData = Object.fromEntries(formData.entries());
 
-    // Manual refinement for Zod
-    const dataToValidate = {
-        ...rawData,
-        role: rawData.role as "DONOR" | "NGO" | "VOLUNTEER",
-    };
-
-    const parsed = RegisterSchema.safeParse(dataToValidate);
-
-    if (!parsed.success) {
-        return { error: "Invalid input data" };
+    // Basic Validation Mock
+    if (!rawData.email || !rawData.password) {
+        return { error: "Missing fields" };
     }
 
-    const { firstName, lastName, email, password, role, organizationName, address, vehicleType } = parsed.data;
+    // Simulate Network Delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-    // Check if user exists
-    const existingUser = await prisma.user.findUnique({ where: { email } });
-    if (existingUser) {
-        return { error: "User already exists" };
-    }
-
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const name = `${firstName} ${lastName}`;
-
-    try {
-        const user = await prisma.user.create({
-            data: {
-                name,
-                email,
-                password: hashedPassword,
-                role,
-                ngoProfile: role === 'NGO' ? {
-                    create: {
-                        organizationName: organizationName || name, // Fallback
-                        address: address || "Not Provided",
-                        licenseNumber: "PENDING-LICENSE", // Placeholder
-                        verificationStatus: "PENDING"
-                    }
-                } : undefined,
-                volunteerProfile: role === 'VOLUNTEER' ? {
-                    create: {
-                        vehicleType: vehicleType || "Bike",
-                        verificationStatus: "PENDING"
-                    }
-                } : undefined
-            },
-        });
-    } catch (e) {
-        console.error("Registration error:", e);
-        return { error: "Registration failed" };
-    }
+    // For Demo: Always succeed and redirect to login
+    // In a real database scenario, we would store the user here.
+    console.log("Mock Registration Successful:", rawData.email);
 
     redirect("/login?success=true");
 }

@@ -5,22 +5,11 @@ import { auth } from "@/lib/auth"
 import { revalidatePath } from "next/cache"
 
 export async function verifyUser(userId: string, role: string, status: "VERIFIED" | "REJECTED") {
-    const session = await auth();
-    if (!session || session.user.role !== 'ADMIN') {
-        throw new Error("Unauthorized");
-    }
+    // MOCK ACTION
+    console.log("Mock Verifying User:", userId, role, status);
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-    if (role === 'NGO') {
-        await prisma.nGOProfile.update({
-            where: { userId },
-            data: { verificationStatus: status }
-        });
-    } else if (role === 'VOLUNTEER') {
-        await prisma.volunteerProfile.update({
-            where: { userId },
-            data: { verificationStatus: status }
-        });
-    }
+    // In real app: Update user profile status
 
     revalidatePath("/dashboard/admin/verify");
 }

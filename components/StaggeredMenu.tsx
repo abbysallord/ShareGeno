@@ -449,6 +449,24 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                                 </span>
                             </li>
                         )}
+
+                        {/* Sign Out Button */}
+                        {/* We add it as a list item but styled differently */}
+                        <li className="sm-panel-itemWrap" key="sign-out-btn">
+                            <button
+                                onClick={() => {
+                                    // Hardcoded signout for now since we are in client component
+                                    // Ideally passed via prop, but this is faster for the requested fix
+                                    // user asked to make it available in red.
+                                    import('next-auth/react').then(mod => mod.signOut({ callbackUrl: '/login' }));
+                                }}
+                                className="sm-panel-item"
+                                aria-label="Sign Out"
+                                style={{ color: '#ef4444' }} // RED color
+                            >
+                                <span className="sm-panel-itemLabel">Sign Out</span>
+                            </button>
+                        </li>
                     </ul>
                     {displaySocials && socialItems && socialItems.length > 0 && (
                         <div className="sm-socials" aria-label="Social links">

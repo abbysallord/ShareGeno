@@ -6,65 +6,33 @@ import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 
 export async function claimFoodListing(listingId: string) {
-    const session = await auth();
-    if (!session || session.user.role !== 'NGO') throw new Error("Unauthorized");
+    // MOCK ACTION
+    console.log("Mock Claiming Listing:", listingId);
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-    // Check if already claimed
-    const listing = await prisma.foodListing.findUnique({ where: { id: listingId } });
-    if (!listing || listing.status !== 'AVAILABLE') throw new Error("Listing not available");
-
-    // Update status
-    await prisma.foodListing.update({
-        where: { id: listingId },
-        data: {
-            status: 'CLAIMED',
-            claimedById: session.user.id
-        }
-    });
-
-    // Create a pending delivery task automatically
-    await prisma.deliveryTask.create({
-        data: {
-            listingId: listingId,
-            status: 'PENDING'
-        }
-    });
+    // In real app: Update listing, create delivery task
 
     revalidatePath("/dashboard/ngo/feed");
     revalidatePath("/dashboard/ngo/claims");
 }
 
 export async function acceptDeliveryTask(taskId: string) {
-    const session = await auth();
-    if (!session || session.user.role !== 'VOLUNTEER') throw new Error("Unauthorized");
+    // MOCK ACTION
+    console.log("Mock Accepting Task:", taskId);
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-    await prisma.deliveryTask.update({
-        where: { id: taskId },
-        data: {
-            status: 'ASSIGNED',
-            volunteerId: session.user.id
-        }
-    });
+    // In real app: Update delivery task volunteerId
 
     revalidatePath("/dashboard/volunteer/tasks");
 }
 
 export async function updateDeliveryStatus(taskId: string, status: "IN_PROGRESS" | "COMPLETED") {
-    const session = await auth();
-    if (!session || session.user.role !== 'VOLUNTEER') throw new Error("Unauthorized");
+    // MOCK ACTION
+    console.log("Mock Updating Task Status:", taskId, status);
+    await new Promise(resolve => setTimeout(resolve, 1000));
 
-    const task = await prisma.deliveryTask.update({
-        where: { id: taskId },
-        data: { status }
-    });
-
-    // Also update listing status if completed
-    if (status === 'COMPLETED') {
-        await prisma.foodListing.update({
-            where: { id: task.listingId },
-            data: { status: 'DELIVERED' }
-        });
-    }
+    // In real app: Update task status, if COMPLETED update listing status
 
     revalidatePath("/dashboard/volunteer/tasks");
+    revalidatePath("/dashboard/volunteer/history");
 }

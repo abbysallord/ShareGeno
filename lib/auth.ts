@@ -1,24 +1,14 @@
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
 import { z } from "zod"
-import { prisma } from "@/lib/prisma"
-import bcrypt from "bcryptjs"
+// import { prisma } from "@/lib/prisma" // Disabled for mock auth
+// import bcrypt from "bcryptjs" // Disabled for mock auth
 
 if (process.env.NODE_ENV === 'production' && !process.env.AUTH_SECRET) {
     console.error("❌ AUTH_SECRET is missing! Login will fail in production.");
 }
 // import { UserRole } from "@prisma/client" // Removed
 
-
-async function getUser(email: string) {
-    try {
-        const user = await prisma.user.findUnique({ where: { email } });
-        return user;
-    } catch (error) {
-        console.error('Failed to fetch user:', error);
-        return null;
-    }
-}
 
 export const { auth, handlers, signIn, signOut } = NextAuth({
     providers: [
@@ -30,10 +20,23 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
 
                 if (parsedCredentials.success) {
                     const { email, password } = parsedCredentials.data;
-                    const user = await getUser(email);
+
+                    // Mock Users for Demo (No Database)
+                    const mockUsers = [
+                        { id: '1', name: 'Donor User', email: 'donor@example.com', password: 'password123', role: 'DONOR' },
+                        { id: '2', name: 'NGO User', email: 'ngo@example.com', password: 'password123', role: 'NGO' },
+                        { id: '3', name: 'Volunteer User', email: 'volunteer@example.com', password: 'password123', role: 'VOLUNTEER' },
+                        { id: '4', name: 'Admin User', email: 'admin@example.com', password: 'password123', role: 'ADMIN' }
+                    ];
+
+                    const user = mockUsers.find(u => u.email === email);
+
                     if (!user) return null;
-                    const passwordsMatch = await bcrypt.compare(password, user.password);
-                    if (passwordsMatch) return user;
+
+                    // Simple string comparison for mock users
+                    if (password === user.password) {
+                        return user;
+                    }
                 }
                 return null;
             },

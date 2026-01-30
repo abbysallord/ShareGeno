@@ -3,6 +3,10 @@ import Credentials from "next-auth/providers/credentials"
 import { z } from "zod"
 import { prisma } from "@/lib/prisma"
 import bcrypt from "bcryptjs"
+
+if (process.env.NODE_ENV === 'production' && !process.env.AUTH_SECRET) {
+    console.error("❌ AUTH_SECRET is missing! Login will fail in production.");
+}
 // import { UserRole } from "@prisma/client" // Removed
 
 
@@ -53,4 +57,6 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
     pages: {
         signIn: '/login',
     },
+    secret: process.env.AUTH_SECRET,
+    trustHost: true,
 })

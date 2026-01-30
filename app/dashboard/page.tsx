@@ -1,7 +1,24 @@
 import { auth } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export default async function DashboardPage() {
     const session = await auth();
+
+    if (!session || !session.user) {
+        redirect("/login");
+    }
+
+    const role = session.user.role;
+
+    if (role === 'DONOR') {
+        redirect("/dashboard/donor/post");
+    } else if (role === 'NGO') {
+        redirect("/dashboard/ngo/feed");
+    } else if (role === 'VOLUNTEER') {
+        redirect("/dashboard/volunteer/tasks");
+    } else if (role === 'ADMIN') {
+        redirect("/dashboard/admin/verify");
+    }
 
     return (
         <div className="space-y-6">
@@ -10,20 +27,9 @@ export default async function DashboardPage() {
                     Welcome back, {session?.user?.name || "User"}!
                 </h1>
                 <p className="text-neutral-500 dark:text-neutral-400 mt-2">
-                    Your role: <span className="font-semibold capitalize text-green-600">{session?.user?.role?.toLowerCase()}</span>
+                    Your role: <span className="font-semibold capitalize text-green-600">{role?.toLowerCase()}</span>
                 </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {/* Placeholder cards */}
-                <div className="p-6 bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm">
-                    <h3 className="font-medium text-neutral-500">Total Impact</h3>
-                    <p className="text-3xl font-bold mt-2">0 <span className="text-sm font-normal text-neutral-400">meals</span></p>
-                </div>
-                <div className="p-6 bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-sm">
-                    <h3 className="font-medium text-neutral-500">Active Listings</h3>
-                    <p className="text-3xl font-bold mt-2">0</p>
-                </div>
+                <p>Redirecting you to your dashboard...</p>
             </div>
         </div>
     );

@@ -256,7 +256,7 @@ export const NavbarButton = ({
   ...props
 }: {
   href?: string;
-  as?: React.ElementType;
+  as?: any;
   children: React.ReactNode;
   className?: string;
   variant?: "primary" | "secondary" | "dark" | "gradient";
@@ -278,7 +278,7 @@ export const NavbarButton = ({
 
   return (
     <Tag
-      as={as as any}
+
       href={href || undefined}
       className={cn(baseStyles, variantStyles[variant], className)}
       {...props}

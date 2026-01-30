@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "ShareGeno",
-  description: "",
+  description: "Minimizing waste, maximizing impact. Just share.",
 };
 
 export default function RootLayout({

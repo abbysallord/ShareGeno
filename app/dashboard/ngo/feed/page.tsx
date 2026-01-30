@@ -9,34 +9,35 @@ export default async function NGOFeedPage() {
     const session = await auth();
     if (!session || session.user.role !== 'NGO') redirect('/dashboard');
 
-    const user = await prisma.user.findUnique({
-        where: { id: session.user.id },
-        include: { ngoProfile: true }
-    });
+    // MOCK DATA FOR DEMO (Database Disabled)
+    const user = {
+        id: session.user.id,
+        ngoProfile: {
+            verificationStatus: 'VERIFIED',
+            organizationName: 'Demo NGO'
+        }
+    };
 
-    if (!user?.ngoProfile || user.ngoProfile.verificationStatus !== 'VERIFIED') {
-        return (
-            <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-4">
-                <div className="h-24 w-24 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600 text-4xl">
-                    !
-                </div>
-                <h1 className="text-2xl font-bold">Verification Pending</h1>
-                <p className="max-w-md text-neutral-500">
-                    Your NGO account is currently under review by our administrators.
-                    You will receive access to the food feed once verified.
-                </p>
-                <div className="p-4 bg-neutral-50 dark:bg-neutral-900 rounded-lg text-sm text-neutral-600">
-                    Status: <span className="font-bold text-yellow-600">PENDING APPROVAL</span>
-                </div>
-            </div>
-        )
-    }
-
-    const listings = await prisma.foodListing.findMany({
-        where: { status: "AVAILABLE" },
-        include: { donor: { select: { name: true } } },
-        orderBy: { createdAt: "desc" }
-    });
+    const listings = [
+        {
+            id: 'mock-1',
+            title: 'Surplus Rice & Curry',
+            quantity: '5kg',
+            description: 'Freshly cooked rice and curry from lunch service.',
+            donor: { name: 'Local Restaurant' },
+            createdAt: new Date().toISOString(),
+            lat: 12.9716, lng: 77.5946
+        },
+        {
+            id: 'mock-2',
+            title: 'Bread Loaves',
+            quantity: '20 units',
+            description: 'Day-old bread, perfectly edible.',
+            donor: { name: 'City Bakery' },
+            createdAt: new Date(Date.now() - 3600000).toISOString(),
+            lat: 12.9720, lng: 77.5950
+        }
+    ];
 
     return (
         <div className="space-y-6 h-[calc(100vh-8rem)] flex flex-col">

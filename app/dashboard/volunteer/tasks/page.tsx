@@ -8,14 +8,31 @@ export default async function VolunteerTasksPage() {
     const session = await auth();
     if (session?.user.role !== 'VOLUNTEER') redirect('/dashboard');
 
-    const tasks = await prisma.deliveryTask.findMany({
-        where: { status: 'PENDING' },
-        include: {
+    // MOCK DATA FOR DEMO (Database Disabled)
+    const tasks = [
+        {
+            id: 'task-1',
+            status: 'PENDING',
             listing: {
-                include: { donor: true }
+                title: 'Surplus Rice & Curry',
+                quantity: '5kg',
+                address: '123 Main St, Indiranagar',
+                expiryDate: new Date(Date.now() + 7200000).toISOString(),
+                donor: { name: 'Local Restaurant' }
+            }
+        },
+        {
+            id: 'task-2',
+            status: 'PENDING',
+            listing: {
+                title: 'Vegetable Box',
+                quantity: '10kg',
+                address: '45 Green Rd, Koramangala',
+                expiryDate: new Date(Date.now() + 14400000).toISOString(),
+                donor: { name: 'Fresh Mart' }
             }
         }
-    });
+    ];
 
     return (
         <div className="space-y-6">

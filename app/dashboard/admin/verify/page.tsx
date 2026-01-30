@@ -8,25 +8,31 @@ export default async function AdminVerifyPage() {
     const session = await auth();
     if (session?.user.role !== 'ADMIN') redirect('/dashboard');
 
-    const pendingNGOs = await prisma.user.findMany({
-        where: {
-            role: 'NGO',
+    // MOCK DATA FOR DEMO (Database Disabled)
+    const pendingNGOs = [
+        {
+            id: 'mock-ngo-1',
+            name: 'Helping Hands Foundation',
+            email: 'contact@helpinghands.org',
             ngoProfile: {
-                verificationStatus: 'PENDING'
+                organizationName: 'Helping Hands Foundation',
+                licenseNumber: 'NGO-LIC-2024-001',
+                address: '42 Charity Lane, Bangalore'
             }
-        },
-        include: { ngoProfile: true }
-    });
+        }
+    ];
 
-    const pendingVolunteers = await prisma.user.findMany({
-        where: {
-            role: 'VOLUNTEER',
+    const pendingVolunteers = [
+        {
+            id: 'mock-vol-1',
+            name: 'John Doe',
+            email: 'john.doe@example.com',
             volunteerProfile: {
-                verificationStatus: 'PENDING'
+                vehicleType: 'Bike',
+                govIdLink: '#'
             }
-        },
-        include: { volunteerProfile: true }
-    });
+        }
+    ];
 
     return (
         <div className="space-y-8">

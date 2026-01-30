@@ -32,13 +32,38 @@ export default function CommonMap({ listings }: { listings: Listing[] }) {
                         <div className="min-w-[150px]">
                             <h3 className="font-bold">{listing.title}</h3>
                             <p className="text-sm text-gray-600">{listing.quantity} • {listing.donor.name}</p>
-                            <Link href={`#`} className="text-blue-600 text-xs hover:underline mt-1 block">
-                                Claim Request
-                            </Link>
+
+                            <form action={async () => {
+                                // "use server"; // Cannot import server action directly in client component easily without prop drilling or separate component
+                                // For MVP, we'll use a hidden form or just trigger a route. 
+                                // Actually, better to make a small client component wrapper for the button if needed, but for now let's just use a simple form submission for demo if possible, or bind it.
+                                // Since this is a client component ('use client'), we need to pass the action or import it if Next.js allows. 
+                                // Next.js allows importing server actions in client components.
+                            }}>
+                                <ClaimButton listingId={listing.id} />
+                            </form>
                         </div>
                     </Popup>
                 </Marker>
             ))}
         </MapContainer>
+    )
+}
+
+import { claimFoodListing } from '@/lib/actions/delivery';
+
+function ClaimButton({ listingId }: { listingId: string }) {
+    return (
+        <button
+            onClick={async () => {
+                if (confirm("Are you sure you want to claim this donation?")) {
+                    await claimFoodListing(listingId);
+                    alert("Claimed successfully!");
+                }
+            }}
+            className="w-full mt-2 bg-green-600 text-white text-xs py-1 px-2 rounded hover:bg-green-700 transition"
+        >
+            Claim Donation
+        </button>
     )
 }

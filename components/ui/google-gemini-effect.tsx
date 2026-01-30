@@ -3,9 +3,13 @@ import { cn } from "@/lib/utils";
 import { motion, MotionValue } from "motion/react";
 import React from "react";
 
-const transition = {
-  duration: 0,
+const transition: any = {
+  duration: 10,
   ease: "linear",
+  repeat: Infinity,
+  repeatType: "loop",
+  repeatDelay: 0,
+  isInfinity: true,
 };
 
 export const GoogleGeminiEffect = ({

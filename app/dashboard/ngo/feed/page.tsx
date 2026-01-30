@@ -3,8 +3,7 @@ import { prisma } from "@/lib/prisma";
 import dynamic from "next/dynamic";
 import { redirect } from "next/navigation";
 
-// Dynamically import Map to avoid SSR window error
-const Map = dynamic(() => import("@/components/Map"), { ssr: false, loading: () => <div className="h-full w-full bg-gray-100 animate-pulse rounded-xl flex items-center justify-center">Loading Map...</div> });
+import MapWrapper from "@/components/MapWrapper";
 
 export default async function NGOFeedPage() {
     const session = await auth();
@@ -49,7 +48,7 @@ export default async function NGOFeedPage() {
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-3 gap-6 min-h-0">
                 {/* List View */}
                 <div className="space-y-4 overflow-y-auto pr-2 pb-4">
-                    {listings.map(listing => (
+                    {listings.map((listing: any) => (
                         <div key={listing.id} className="p-4 bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 rounded-xl hover:border-green-500 transition-colors cursor-pointer group">
                             <div className="flex justify-between items-start">
                                 <h3 className="font-semibold text-lg">{listing.title}</h3>
@@ -68,7 +67,7 @@ export default async function NGOFeedPage() {
 
                 {/* Map View */}
                 <div className="lg:col-span-2 h-[400px] lg:h-full rounded-xl overflow-hidden shadow-sm border border-neutral-200 dark:border-neutral-800 relative z-0">
-                    <Map listings={listings} />
+                    <MapWrapper listings={listings} />
                 </div>
             </div>
         </div>

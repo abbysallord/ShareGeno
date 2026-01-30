@@ -6,16 +6,37 @@ export default async function NGOClaimsPage() {
     const session = await auth();
     if (!session || session.user.role !== 'NGO') return null;
 
-    const claims = await prisma.foodListing.findMany({
-        where: { claimedById: session.user.id },
-        include: {
-            donor: true,
+    // MOCK DATA FOR DEMO (Database Disabled)
+    const claims = [
+        {
+            id: 'claim-1',
+            title: 'Surplus Sandwiches',
+            quantity: '30 units',
+            status: 'AVAILABLE', // or CLAIMED/DELIVERED based on flow
+            address: '123 Bakery St, Bangalore',
+            expiryDate: new Date(Date.now() + 86400000).toISOString(),
+            updatedAt: new Date().toISOString(),
+            donor: { name: 'City Bakery' },
             deliveryTask: {
-                include: { volunteer: true }
+                status: 'ASSIGNED',
+                volunteer: { name: 'John Volunteer' }
             }
         },
-        orderBy: { updatedAt: 'desc' }
-    });
+        {
+            id: 'claim-2',
+            title: 'Rice Bags',
+            quantity: '50kg',
+            status: 'DELIVERED',
+            address: 'Community Center, Indiranagar',
+            expiryDate: new Date(Date.now() - 3600000).toISOString(),
+            updatedAt: new Date().toISOString(),
+            donor: { name: 'Food Bank' },
+            deliveryTask: {
+                status: 'COMPLETED',
+                volunteer: { name: 'Jane Volunteer' }
+            }
+        }
+    ];
 
     return (
         <div className="space-y-6">

@@ -7,10 +7,33 @@ export default async function MyListingsPage() {
     const session = await auth();
     if (!session || !session.user) return null;
 
-    const listings = await prisma.foodListing.findMany({
-        where: { donorId: session.user.id },
-        orderBy: { createdAt: "desc" },
-    });
+    // MOCK DATA FOR DEMO (Database Disabled)
+    const listings = [
+        {
+            id: 'list-1',
+            title: 'Rice & Curry',
+            description: 'Surplus food from event',
+            quantity: '10kg',
+            foodType: 'Veg',
+            expiryDate: new Date(Date.now() + 86400000).toISOString(),
+            status: 'AVAILABLE',
+            address: '123 Event Hall',
+            imageUrl: null,
+            createdAt: new Date().toISOString()
+        },
+        {
+            id: 'list-2',
+            title: 'Sandwich Platter',
+            description: 'Unopened sandwiches',
+            quantity: '15 units',
+            foodType: 'Non-Veg',
+            expiryDate: new Date(Date.now() + 43200000).toISOString(),
+            status: 'CLAIMED',
+            address: 'Corporate Office, Block A',
+            imageUrl: null,
+            createdAt: new Date(Date.now() - 3600000).toISOString()
+        }
+    ];
 
     const getStatusColor = (status: string) => {
         switch (status) {

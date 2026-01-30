@@ -6,12 +6,12 @@ export default async function ImpactPage() {
     const session = await auth();
     if (!session || session.user.role !== 'DONOR') return null;
 
-    const donor = await prisma.user.findUnique({
-        where: { id: session.user.id },
-        include: { foodListings: true }
-    });
+    // MOCK DATA FOR DEMO (Database Disabled)
+    const donor = {
+        foodListings: [1, 2, 3, 4, 5] // Mock 5 listings
+    };
 
-    const totalListings = donor?.foodListings.length || 0;
+    const totalListings = donor.foodListings.length;
     const estimatedMeals = totalListings * 20;
     const co2Saved = totalListings * 2.5;
 

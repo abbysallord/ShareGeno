@@ -7,13 +7,31 @@ export default async function VolunteerHistoryPage() {
     const session = await auth();
     if (!session) return null;
 
-    const myTasks = await prisma.deliveryTask.findMany({
-        where: { volunteerId: session.user.id },
-        include: {
-            listing: true
+    // MOCK DATA FOR DEMO (Database Disabled)
+    const myTasks = [
+        {
+            id: 'hist-1',
+            status: 'COMPLETED',
+            volunteerId: session.user.id,
+            listing: {
+                title: 'Surplus Bread',
+                address: '123 Bakery St',
+                createdAt: new Date(Date.now() - 86400000).toISOString(),
+                updatedAt: new Date(Date.now() - 82800000).toISOString()
+            }
         },
-        orderBy: { listing: { createdAt: 'desc' } }
-    });
+        {
+            id: 'active-1',
+            status: 'IN_PROGRESS',
+            volunteerId: session.user.id,
+            listing: {
+                title: 'Vegetable Box',
+                address: '45 Green Rd',
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            }
+        }
+    ];
 
     const activeTasks = myTasks.filter((t: any) => t.status !== 'COMPLETED');
     const pastTasks = myTasks.filter((t: any) => t.status === 'COMPLETED');

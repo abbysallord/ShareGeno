@@ -30,21 +30,14 @@ export async function createListing(formData: z.infer<typeof ListingSchema>) {
     const lat = baseLat + (Math.random() - 0.5) * 0.1;
     const lng = baseLng + (Math.random() - 0.5) * 0.1;
 
-    await prisma.foodListing.create({
-        data: {
-            donorId: session.user.id,
-            title: formData.title,
-            description: formData.description,
-            quantity: formData.quantity,
-            foodType: formData.foodType,
-            expiryDate: new Date(formData.expiryDate),
-            imageUrl: formData.imageUrl,
-            address: formData.address,
-            lat,
-            lng,
-            status: "AVAILABLE",
-        },
-    });
+    // MOCK ACTION FOR DEMO (Database Disabled)
+    console.log("Mocking Create Listing:", formData);
+
+    // Simulate Network Delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    // In a real app, we would write to DB here.
+    // For demo, we just return success (void) and let revalidate happen.
 
     revalidatePath("/dashboard/donor/listings");
     revalidatePath("/dashboard/ngo/feed");

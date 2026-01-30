@@ -146,7 +146,7 @@ export default function Home() {
 
       {/* Gradual Blur at the bottom */}
       <div className="absolute bottom-0 left-0 w-full z-20 pointer-events-none">
-        <GradualBlur position="bottom" height="12rem" />
+        <GradualBlur position="bottom" height="4rem" />
       </div>
 
     </main>

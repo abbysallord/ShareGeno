@@ -457,8 +457,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
                                 onClick={() => {
                                     // Hardcoded signout for now since we are in client component
                                     // Ideally passed via prop, but this is faster for the requested fix
-                                    // user asked to make it available in red.
-                                    import('next-auth/react').then(mod => mod.signOut({ callbackUrl: '/login' }));
+                                    // User asked to redirect to landing page
+                                    import('next-auth/react').then(mod => mod.signOut({ callbackUrl: '/' }));
                                 }}
                                 className="sm-panel-item"
                                 aria-label="Sign Out"

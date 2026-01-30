@@ -61,6 +61,7 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
         signIn: '/login',
     },
     session: { strategy: "jwt" },
-    secret: process.env.AUTH_SECRET,
+    // Deployment Safety Net: Fallback if env var is missing/misnamed on Vercel
+    secret: process.env.AUTH_SECRET || "sharegeno_fallback_secret_for_demo_login_123",
     trustHost: true,
 })

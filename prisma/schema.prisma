@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Enums
+// Enums removed for SQLite compatibility. Use string literals.
+
+
+// Core User Model
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  password      String
+  role          String    @default("DONOR") // DOMOR, NGO, VOLUNTEER, ADMIN
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // Profile Relations
+  ngoProfile       NGOProfile?
+  volunteerProfile VolunteerProfile?
+
+  // Relations
+  foodListings     FoodListing[]     @relation("DonorListings")
+  claimedListings  FoodListing[]     @relation("NGOClaims")
+  deliveryTasks    DeliveryTask[]
+  csrReports       CSRReport[]
+}
+
+// NGO Profile
+model NGOProfile {
+  id                String             @id @default(cuid())
+  userId            String             @unique
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationName  String
+  licenseNumber     String
+  address           String
+  verificationStatus String @default("PENDING") // PENDING, VERIFIED, REJECTED
+}
+
+// Volunteer Profile
+model VolunteerProfile {
+  id                String             @id @default(cuid())
+  userId            String             @unique
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleType       String?
+  govIdLink         String?            // URL to uploaded ID
+  verificationStatus String @default("PENDING")
+  isOnline          Boolean            @default(false)
+}
+
+// Food Listing
+model FoodListing {
+  id          String        @id @default(cuid())
+  donorId     String
+  donor       User          @relation("DonorListings", fields: [donorId], references: [id])
+  
+  title       String
+  description String?
+  quantity    String        // e.g., "5kg" or "10 meals"
+  foodType    String        // Veg, Non-Veg, etc.
+  expiryDate  DateTime
+  imageUrl    String?
+  
+  // Location
+  address     String
+  lat         Float
+  lng         Float
+  
+  status      String        @default("AVAILABLE") // AVAILABLE, CLAIMED, PICKED_UP, DELIVERED, EXPIRED
+  
+  // NGO Claim
+  claimedById String?
+  claimedBy   User?         @relation("NGOClaims", fields: [claimedById], references: [id])
+  
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  deliveryTask DeliveryTask?
+}
+
+// Delivery Task
+model DeliveryTask {
+  id          String        @id @default(cuid())
+  listingId   String        @unique
+  listing     FoodListing   @relation(fields: [listingId], references: [id])
+  
+  volunteerId String?
+  volunteer   User?         @relation(fields: [volunteerId], references: [id])
+  
+  pickupTime  DateTime?
+  dropTime    DateTime?
+  
+  status      String        @default("PENDING") // PENDING, ASSIGNED, IN_PROGRESS, COMPLETED
+}
+
+// Impact/CSR Reports
+model CSRReport {
+  id        String   @id @default(cuid())
+  donorId   String
+  donor     User     @relation(fields: [donorId], references: [id])
+  month     Int
+  year      Int
+  pdfUrl    String
+  createdAt DateTime @default(now())
+}

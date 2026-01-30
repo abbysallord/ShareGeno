@@ -14,30 +14,30 @@ export const { auth, handlers, signIn, signOut } = NextAuth({
     providers: [
         Credentials({
             async authorize(credentials) {
-                const parsedCredentials = z
-                    .object({ email: z.string().email(), password: z.string().min(6) })
-                    .safeParse(credentials);
+                console.log("Authorize called with:", credentials);
 
-                if (parsedCredentials.success) {
-                    const { email, password } = parsedCredentials.data;
+                // Relaxed validation: Just force string conversion
+                const email = (credentials?.email as string) || "";
+                const password = (credentials?.password as string) || "";
 
-                    // Mock Users for Demo (No Database)
-                    const mockUsers = [
-                        { id: '1', name: 'Donor User', email: 'donor@example.com', password: 'password123', role: 'DONOR' },
-                        { id: '2', name: 'NGO User', email: 'ngo@example.com', password: 'password123', role: 'NGO' },
-                        { id: '3', name: 'Volunteer User', email: 'volunteer@example.com', password: 'password123', role: 'VOLUNTEER' },
-                        { id: '4', name: 'Admin User', email: 'admin@example.com', password: 'password123', role: 'ADMIN' }
-                    ];
+                console.log("Checking credentials for:", email);
 
-                    const user = mockUsers.find(u => u.email === email);
+                // Mock Users for Demo
+                const mockUsers = [
+                    { id: '1', name: 'Donor User', email: 'donor@example.com', password: 'password123', role: 'DONOR' },
+                    { id: '2', name: 'NGO User', email: 'ngo@example.com', password: 'password123', role: 'NGO' },
+                    { id: '3', name: 'Volunteer User', email: 'volunteer@example.com', password: 'password123', role: 'VOLUNTEER' },
+                    { id: '4', name: 'Admin User', email: 'admin@example.com', password: 'password123', role: 'ADMIN' }
+                ];
 
-                    if (!user) return null;
+                const user = mockUsers.find(u => u.email === email);
 
-                    // Simple string comparison for mock users
-                    if (password === user.password) {
-                        return user;
-                    }
+                if (user && user.password === password) {
+                    console.log("Login Success for:", email);
+                    return user;
                 }
+
+                console.log("Login Failed: Invalid credentials or user not found");
                 return null;
             },
         }),

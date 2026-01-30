@@ -7,7 +7,7 @@ import { registerUser } from "@/lib/actions/register";
 import { signIn } from "next-auth/react";
 import { IconBrandGithub, IconBrandGoogle, IconLoader2 } from "@tabler/icons-react";
 
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Suspense } from "react";
 
 export default function LoginPage() {
@@ -25,6 +25,9 @@ function LoginForm() {
     const [role, setRole] = useState<"DONOR" | "NGO" | "VOLUNTEER">("DONOR");
     const [loading, setLoading] = useState(false);
 
+    const router = useRouter();
+    // Need to import useRouter at top
+
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setLoading(true);
@@ -32,9 +35,26 @@ function LoginForm() {
         const email = formData.get("email") as string;
         const password = formData.get("password") as string;
 
-        // We use NextAuth client-side signIn for login
-        await signIn("credentials", { email, password, callbackUrl: "/dashboard" });
-        setLoading(false);
+        try {
+            const result = await signIn("credentials", {
+                email,
+                password,
+                redirect: false, // Handle redirect manually to catch errors
+                callbackUrl: "/dashboard"
+            });
+
+            if (result?.error) {
+                console.error("Login Failed:", result.error);
+                alert("Login Failed: " + result.error); // Simple alert for immediate visibility
+            } else if (result?.ok) {
+                router.push("/dashboard");
+                router.refresh(); // Ensure middleware/server components update
+            }
+        } catch (err) {
+            console.error("Login Exception:", err);
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (

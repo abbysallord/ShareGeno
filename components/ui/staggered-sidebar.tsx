@@ -62,8 +62,8 @@ export function StaggeredSidebar({
     return (
         <div
             className={cn(
-                "rounded-md flex flex-col md:flex-row bg-white/60 dark:bg-black/60 backdrop-blur-md w-full flex-1 max-w-7xl mx-auto border border-neutral-200 dark:border-neutral-700 overflow-hidden",
-                "h-[100vh]" // Full height
+                "flex flex-col md:flex-row bg-white/60 dark:bg-black/60 backdrop-blur-md w-full flex-1 border-neutral-200 dark:border-neutral-700 overflow-hidden",
+                "h-screen" // Full viewport height
             )}
         >
             <Sidebar open={open} setOpen={setOpen} animate={true}>
@@ -102,7 +102,7 @@ export function StaggeredSidebar({
                 </SidebarBody>
             </Sidebar>
             <div className="flex flex-1">
-                <div className="p-2 md:p-10 rounded-tl-2xl border border-neutral-200 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 backdrop-blur-sm flex flex-col gap-2 flex-1 w-full h-full overflow-y-auto">
+                <div className="p-2 md:p-10 border-l border-neutral-200 dark:border-neutral-700 bg-white/50 dark:bg-neutral-900/50 backdrop-blur-sm flex flex-col gap-2 flex-1 w-full h-full overflow-y-auto">
                     {children}
                 </div>
             </div>

@@ -9,7 +9,7 @@ import {
     IconLogout
 } from "@tabler/icons-react";
 import { SignOutButton } from "@/components/SignOutButton";
-import { StaggeredSidebar } from "@/components/ui/staggered-sidebar";
+import StaggeredMenu from "@/components/StaggeredMenu";
 
 export default async function DashboardLayout({
     children,
@@ -51,10 +51,33 @@ export default async function DashboardLayout({
     }
 
 
+    const menuItems = links.map(l => ({
+        label: l.label,
+        link: l.href,
+        ariaLabel: l.label
+    }));
+
     return (
-        <StaggeredSidebar role={role} userName={session.user.name || "User"}>
-            {children}
-        </StaggeredSidebar>
+        <div className="min-h-screen w-full relative bg-neutral-50 dark:bg-black/20">
+            <StaggeredMenu
+                items={menuItems}
+                className="z-[100]"
+                menuButtonColor="#000" // Default for light mode
+                openMenuButtonColor="#fff"
+                isFixed={true}
+            />
+
+            {/* Main Content Area - with padding for the header/menu button if needed */}
+            {/* The menu button is usually fixed or absolute. StaggeredMenu seems to be a self-contained wrapper. */}
+            {/* Looking at StaggeredMenu structure, it wraps everything in 'staggered-menu-wrapper'. But it doesn't render children! */}
+
+            {/* IMPORTANT: The original StaggeredMenu does NOT render children. It's just a menu. */}
+            {/* So I need to render it ALONGSIDE the children. */}
+
+            <main className="w-full min-h-screen pt-24 px-4 md:px-12 pb-12">
+                {children}
+            </main>
+        </div>
     );
 }
 

@@ -12,7 +12,7 @@ async function getUser(email: string) {
         return user;
     } catch (error) {
         console.error('Failed to fetch user:', error);
-        throw new Error('Failed to fetch user.');
+        return null;
     }
 }
 

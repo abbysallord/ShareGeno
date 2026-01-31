@@ -36,7 +36,10 @@ export default async function VolunteerTasksPage() {
 
     return (
         <div className="space-y-6">
-            <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">Available Delivery Tasks</h1>
+            <div className="mb-2">
+                <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 mb-10">Volunteer Dashboard</h1>
+            </div>
+            <h2 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Available Delivery Tasks</h2>
             <p className="text-neutral-500">Help deliver food from Donors to NGOs nearby.</p>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

@@ -54,7 +54,10 @@ export default function NGOClaimsPage() {
 
     return (
         <div className="space-y-6">
-            <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">My Claimed Confirmations</h1>
+            <div className="mb-2">
+                <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 mb-10">NGO Dashboard</h1>
+            </div>
+            <h2 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">My Claimed Confirmations</h2>
 
             {claims.length === 0 ? (
                 <div className="text-center py-20 bg-neutral-50 dark:bg-neutral-900 rounded-xl">

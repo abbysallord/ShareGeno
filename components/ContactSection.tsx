@@ -78,7 +78,7 @@ export function ContactSection() {
         <section
             id="contact"
             ref={sectionRef}
-            className="relative w-full py-24 px-4 overflow-hidden bg-white dark:bg-black"
+            className="relative w-full py-24 px-4 overflow-hidden bg-white dark:bg-black min-h-screen flex flex-col justify-center"
         >
             {/* Background Grid - CSS Pattern */}
             <div className="absolute inset-0 w-full h-full opacity-[0.4] pointer-events-none"

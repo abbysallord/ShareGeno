@@ -202,7 +202,7 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="relative z-20 py-20 px-4 w-full">
+      <section id="features" className="relative z-20 py-20 px-4 w-full min-h-screen flex flex-col justify-center">
         <div className="max-w-7xl mx-auto text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-neutral-900 dark:text-white">How It Works</h2>
           <p className="text-lg text-neutral-600 dark:text-neutral-300">Connect, Collaborate, and Contribute to a hunger-free world.</p>

@@ -19,7 +19,8 @@ export default async function ImpactPage() {
         <div className="space-y-8">
             <div className="flex justify-between items-center">
                 <div>
-                    <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">Impact Dashboard</h1>
+                    <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 mb-10">Donor Dashboard</h1>
+                    <h2 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Impact Dashboard</h2>
                     <p className="text-neutral-500">Track your contribution to zero hunger.</p>
                 </div>
                 <a

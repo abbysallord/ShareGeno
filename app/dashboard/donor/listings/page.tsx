@@ -46,8 +46,11 @@ export default async function MyListingsPage() {
 
     return (
         <div className="space-y-6">
+            <div className="mb-2">
+                <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 mb-10">Donor Dashboard</h1>
+            </div>
             <div className="flex justify-between items-center">
-                <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">My Listings</h1>
+                <h2 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">My Listings</h2>
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

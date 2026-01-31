@@ -38,7 +38,10 @@ export default async function VolunteerHistoryPage() {
 
     return (
         <div className="space-y-8">
-            <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">My Deliveries</h1>
+            <div className="mb-2">
+                <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 mb-10">Volunteer Dashboard</h1>
+            </div>
+            <h2 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">My Deliveries</h2>
 
             {/* Active Tasks */}
             <section className="space-y-4">

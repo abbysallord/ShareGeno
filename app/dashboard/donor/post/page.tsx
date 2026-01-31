@@ -80,8 +80,11 @@ export default function PostFoodPage() {
 
     return (
         <div className="max-w-4xl mx-auto space-y-8">
+            <div className="mb-2">
+                <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 mb-10">Donor Dashboard</h1>
+            </div>
             <div>
-                <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">Post Surplus Food</h1>
+                <h2 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Post Surplus Food</h2>
                 <p className="text-neutral-500 dark:text-neutral-400">Upload a photo and we'll help you fill the details.</p>
             </div>
 
@@ -97,7 +100,7 @@ export default function PostFoodPage() {
                         className="w-full bg-indigo-600 hover:bg-indigo-700 mb-6"
                         disabled={aiLoading}
                     >
-                        {aiLoading ? "Analyzing..." : <><IconSparkles className="h-4 w-4" /> AI Auto-Fill</>}
+                        {aiLoading ? "Analyzing..." : <><div className="flex items-center gap-2"><IconSparkles className="h-4 w-4" /> AI Auto-Fill</div></>}
                     </Button>
 
                     <ImpactScore quantity={formData.quantity} foodType={formData.foodType} />

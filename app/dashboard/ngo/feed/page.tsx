@@ -41,8 +41,11 @@ export default async function NGOFeedPage() {
 
     return (
         <div className="space-y-6 h-[calc(100vh-8rem)] flex flex-col">
+            <div className="shrink-0 mb-2">
+                <h1 className="text-3xl md:text-4xl font-bold text-neutral-900 dark:text-neutral-100 mb-10">NGO Dashboard</h1>
+            </div>
             <div className="flex justify-between items-center shrink-0">
-                <h1 className="text-3xl font-bold text-neutral-900 dark:text-neutral-100">Live Food Feed</h1>
+                <h2 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">Live Food Feed</h2>
                 <div className="text-sm text-neutral-500">{listings.length} listings near you</div>
             </div>
 

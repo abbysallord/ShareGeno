@@ -18,7 +18,7 @@ import Image from "next/image";
 import { IconX, IconMenu2 } from "@tabler/icons-react";
 
 import Link from "next/link";
-import { FocusCards } from "@/components/ui/focus-cards";
+import { ExpandableCards } from "@/components/ExpandableCards";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
@@ -36,16 +36,44 @@ export default function Home() {
       title: "Donate Surplus Food",
       src: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1000&auto=format&fit=crop",
       description: "Businesses and individuals can list surplus food easily with AI-powered details.",
+      ctaText: "Start Donating",
+      ctaLink: "/login",
+      content: () => (
+        <p>
+          Donating surplus food has never been easier. With ShareGeno, you can simply take a photo of your surplus food,
+          and our AI will automatically fill in the details like food type, quantity estimation, and shelf life. <br /> <br />
+          Whether you are a restaurant with excess inventory or an individual with extra meals, your contribution can make a huge difference.
+          Track your impact with real-time metrics on meals provided and CO2 emissions saved.
+        </p>
+      ),
     },
     {
       title: "NGOs Claim Food",
       src: "https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=1000&auto=format&fit=crop",
       description: "Verified NGOs can browse available listings and claim food for their communities.",
+      ctaText: "For NGOs",
+      ctaLink: "/login",
+      content: () => (
+        <p>
+          Verified NGOs get real-time feed access to available food donations in their vicinity. <br /> <br />
+          Our platform ensures that food safety standards are met. NGOs can claim donations with a single click,
+          generating a digital receipt and tracking the entire delivery process. This ensures transparency and efficiency in food distribution.
+        </p>
+      ),
     },
     {
       title: "Volunteer Delivery",
       src: "https://images.unsplash.com/photo-1559027615-cd4628902d4a?q=80&w=1000&auto=format&fit=crop",
       description: "Volunteers facilitate the transport, ensuring food reaches those in need swiftly.",
+      ctaText: "Volunteer Now",
+      ctaLink: "/login",
+      content: () => (
+        <p>
+          Volunteers are the backbone of our operation. By signing up, you can accept delivery tasks that fit your schedule. <br /> <br />
+          Pick up claimed food from donors and deliver it to NGOs. Earn recognition on our leaderboard and receive digital badges for your community service.
+          Every delivery brings us one step closer to a hunger-free world.
+        </p>
+      ),
     },
   ];
 
@@ -179,7 +207,7 @@ export default function Home() {
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-neutral-900 dark:text-white">How It Works</h2>
           <p className="text-lg text-neutral-600 dark:text-neutral-300">Connect, Collaborate, and Contribute to a hunger-free world.</p>
         </div>
-        <FocusCards cards={cards} />
+        <ExpandableCards cards={cards} />
       </section>
 
       {/* Contact Section */}

@@ -1,7 +1,7 @@
 # ShareGeno
 ### Problem Statement Id - CS01SW
 ### Team Name - Horizon Hacks
-### College Name - Yenepoya School of Engineering and Technology (NIAT)
+### College Name - Yenepoya School of Engineering and Technology (YSET)
 
 ## Problem Statement:
 Building a digital platform to connect surplus food sources with NGOs for the real-time redistribution and waste reduction
@@ -29,7 +29,7 @@ Trust & Accountability Layer: A two-way rating system between donors and NGOs en
 The innovation lies in combining real-time systems, geospatial intelligence, and data-driven prioritization to solve a critical social problem efficiently.
 
 ## Technical Complexity & Stack:
-We will be using Nextjs as aour primary framework.
+We will be using Nextjs as our primary framework and prisma 16 for databse and plan to use firebase for real time database and authentication.
 
 This project involves high technical complexity as it goes beyond a basic CRUD application and implements a real-time, multi-user, geo-aware system.
 
@@ -77,7 +77,8 @@ Provides donors with CSR-ready impact metrics
 By enabling faster redistribution, reducing waste, and increasing accountability, the platform creates a sustainable, scalable, and real-world-ready solution to hunger and food waste.
 
 ## Setup Instructions:
-Just clone the repo using http or ssh and then cd into the folder and run "npm run dev" to run the app.
+Just clone the repo using http or ssh and then cd into the folder and run "npm install" followed by "npm run dev" to run the app.
 
 ## Presentation & Demo Link:
-Coming soon... Stay Tuned.
+prototype link: https://sharegeno.vercel.app/
+presentation link: https://docs.google.com/presentation/d/1w6LZPioozKhJeaYan77sckeV82Aoyb8s/edit?usp=drive_link&ouid=110920257229663885234&rtpof=true&sd=true

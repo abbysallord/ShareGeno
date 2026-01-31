@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/stateful-button";
 import { createListing } from "@/lib/actions/food-listing";
 import { IconSparkles } from "@tabler/icons-react";
 import { useRouter } from "next/navigation";
+import { ImpactScore } from "@/components/ImpactScore";
 
 export default function PostFoodPage() {
     const router = useRouter();
@@ -93,11 +94,13 @@ export default function PostFoodPage() {
                     </div>
                     <Button
                         onClick={handleAiAnalyze}
-                        className="w-full bg-indigo-600 hover:bg-indigo-700"
+                        className="w-full bg-indigo-600 hover:bg-indigo-700 mb-6"
                         disabled={aiLoading}
                     >
                         {aiLoading ? "Analyzing..." : <><IconSparkles className="h-4 w-4" /> AI Auto-Fill</>}
                     </Button>
+
+                    <ImpactScore quantity={formData.quantity} foodType={formData.foodType} />
                 </div>
 
                 {/* Right Column: Form */}

@@ -19,14 +19,14 @@ import { IconX, IconMenu2 } from "@tabler/icons-react";
 
 import Link from "next/link";
 import { FocusCards } from "@/components/ui/focus-cards";
+import { ContactSection } from "@/components/ContactSection";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { name: "Home", link: "/" },
-    { name: "Services", link: "#features" }, // Updated link
-    { name: "Pricing", link: "#" },
+    { name: "Services", link: "#features" },
     { name: "Contact", link: "#" },
   ];
 
@@ -180,6 +180,9 @@ export default function Home() {
         </div>
         <FocusCards cards={cards} />
       </section>
+
+      {/* Contact Section */}
+      <ContactSection />
 
       {/* Gradual Blur at the bottom */}
       <div className="fixed bottom-0 left-0 w-full z-10 pointer-events-none">

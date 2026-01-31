@@ -1,18 +1,19 @@
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/prisma";
-import { IconTruck, IconCheck, IconClock } from "@tabler/icons-react";
+"use client";
+import React, { useState } from "react";
+import { IconTruck, IconCheck, IconClock, IconReceipt, IconDownload } from "@tabler/icons-react";
+import { DigitalReceiptModal } from "@/components/DigitalReceiptModal";
 
-export default async function NGOClaimsPage() {
-    const session = await auth();
-    if (!session || session.user.role !== 'NGO') return null;
+export default function NGOClaimsPage() {
+    const [selectedReceipt, setSelectedReceipt] = useState<any | null>(null);
+    const [isReceiptOpen, setIsReceiptOpen] = useState(false);
 
-    // MOCK DATA FOR DEMO (Database Disabled)
+    // MOCK DATA FOR DEMO
     const claims = [
         {
             id: 'claim-1',
             title: 'Surplus Sandwiches',
             quantity: '30 units',
-            status: 'AVAILABLE', // or CLAIMED/DELIVERED based on flow
+            status: 'AVAILABLE',
             address: '123 Bakery St, Bangalore',
             expiryDate: new Date(Date.now() + 86400000).toISOString(),
             updatedAt: new Date().toISOString(),
@@ -26,7 +27,7 @@ export default async function NGOClaimsPage() {
             id: 'claim-2',
             title: 'Rice Bags',
             quantity: '50kg',
-            status: 'DELIVERED',
+            status: 'DELIVERED', // Only DELIVERED items can have receipts
             address: 'Community Center, Indiranagar',
             expiryDate: new Date(Date.now() - 3600000).toISOString(),
             updatedAt: new Date().toISOString(),
@@ -37,6 +38,19 @@ export default async function NGOClaimsPage() {
             }
         }
     ];
+
+    const handleOpenReceipt = (claim: any) => {
+        const receiptData = {
+            id: claim.id.split('-')[1].toUpperCase() + 'X92',
+            date: new Date(claim.updatedAt).toLocaleDateString(),
+            time: new Date(claim.updatedAt).toLocaleTimeString(),
+            volunteerName: claim.deliveryTask?.volunteer?.name || "Unassigned",
+            foodQuantity: claim.quantity,
+            itemTitle: claim.title
+        };
+        setSelectedReceipt(receiptData);
+        setIsReceiptOpen(true);
+    };
 
     return (
         <div className="space-y-6">
@@ -49,7 +63,7 @@ export default async function NGOClaimsPage() {
             ) : (
                 <div className="grid gap-6">
                     {claims.map((claim: any) => (
-                        <div key={claim.id} className="bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl space-y-4">
+                        <div key={claim.id} className="bg-white dark:bg-black border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl space-y-4 shadow-sm hover:shadow-md transition-shadow">
                             <div className="flex justify-between items-start">
                                 <div>
                                     <h3 className="font-bold text-xl">{claim.title}</h3>
@@ -90,9 +104,30 @@ export default async function NGOClaimsPage() {
                                     )}
                                 </div>
                             </div>
+
+                            {/* Receipt Action */}
+                            {claim.status === 'DELIVERED' && (
+                                <div className="pt-2 flex justify-end">
+                                    <button
+                                        onClick={() => handleOpenReceipt(claim)}
+                                        className="text-sm bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-900 dark:hover:bg-neutral-800 px-4 py-2 rounded-lg font-medium flex items-center gap-2 transition-colors"
+                                    >
+                                        <IconReceipt className="h-4 w-4" /> View Digital Receipt
+                                    </button>
+                                </div>
+                            )}
                         </div>
                     ))}
                 </div>
+            )}
+
+            {/* Modal */}
+            {selectedReceipt && (
+                <DigitalReceiptModal
+                    isOpen={isReceiptOpen}
+                    onClose={() => setIsReceiptOpen(false)}
+                    data={selectedReceipt}
+                />
             )}
         </div>
     );

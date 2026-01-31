@@ -82,4 +82,9 @@ Just clone the repo using http or ssh and then cd into the folder and run "npm i
 ## Presentation & Demo Link:
 prototype link: https://sharegeno.vercel.app/
 
+demo credentials:
+<br>donor - donor@example.com, password - password123
+<br>ngo - ngo@example.com, password - password123
+<br>volunteer - volunteer@example.com, password - password123
+
 presentation link: https://docs.google.com/presentation/d/1w6LZPioozKhJeaYan77sckeV82Aoyb8s/edit?usp=drive_link&ouid=110920257229663885234&rtpof=true&sd=true

@@ -20,6 +20,7 @@ import { IconX, IconMenu2 } from "@tabler/icons-react";
 import Link from "next/link";
 import { FocusCards } from "@/components/ui/focus-cards";
 import { ContactSection } from "@/components/ContactSection";
+import { Footer } from "@/components/Footer";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -183,6 +184,9 @@ export default function Home() {
 
       {/* Contact Section */}
       <ContactSection />
+
+      {/* Footer */}
+      <Footer />
 
       {/* Gradual Blur at the bottom */}
       <div className="fixed bottom-0 left-0 w-full z-10 pointer-events-none">
